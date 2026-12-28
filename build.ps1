@@ -1,6 +1,5 @@
 param(
     [switch]$Test,
-    [switch]$Skin,
     [switch]$Release
 )
 
@@ -24,7 +23,7 @@ try {
     if ($version -notmatch '^v\d+\.\d+\.\d+$') { throw 'Check VersionInfo in src\App.cs.' }
     Write-Host "Built $($app.Name) $version ($($app.Length) bytes)"
 
-    if ($Test -or $Skin -or $Release) {
+    if ($Test -or $Release) {
         $null = New-Item -ItemType Directory -Path obj -Force
     }
     if ($Test -or $Release) {
@@ -33,23 +32,13 @@ try {
         & .\obj\Checks.exe
         if ($LASTEXITCODE) { throw 'Tests failed.' }
     }
-    if ($Skin -or $Release) {
-        & $compiler @common /target:exe /main:Figures /out:obj\Figures.exe 'src\*.cs' tools\Figures.cs
-        if ($LASTEXITCODE) { throw 'Figure compilation failed.' }
-        & .\obj\Figures.exe
-        if ($LASTEXITCODE) { throw 'Figure rendering failed.' }
-        & python -B tools\SogouSkin.py $version
-        if ($LASTEXITCODE) { throw 'Skin build failed. Check Python and Pillow.' }
-    }
     if ($Release) {
         $folder = "dist\$version"
         if (Test-Path -LiteralPath $folder) { throw "Already packaged $folder. Archive it before rebuilding." }
         $null = New-Item -ItemType Directory -Path $folder
         $bundle = "$folder\ChenPet-$version-Windows.zip"
-        $skinFile = "$folder\ChenPet-$version.ssf"
         Compress-Archive -LiteralPath $app.FullName,'docs\INSTALL.md' -DestinationPath $bundle
-        Copy-Item -LiteralPath "dist\ChenPet-$version.ssf" -Destination $skinFile
-        Get-FileHash -LiteralPath $bundle,$skinFile -Algorithm SHA256 |
+        Get-FileHash -LiteralPath $bundle -Algorithm SHA256 |
             ForEach-Object { '{0}  {1}' -f $_.Hash, (Split-Path -Leaf $_.Path) } |
             Set-Content -LiteralPath "$folder\SHA256SUMS.txt" -Encoding ASCII
         Write-Host "Release assets in $folder"
