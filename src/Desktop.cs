@@ -21,14 +21,12 @@ namespace ChenPet
         private readonly Forms.ContextMenuStrip menu = new Forms.ContextMenuStrip();
         private readonly Forms.ToolStripMenuItem follow = new Forms.ToolStripMenuItem("键鼠联动");
         private readonly Forms.ToolStripMenuItem pass = new Forms.ToolStripMenuItem("鼠标穿透");
-        private readonly Forms.ToolStripMenuItem inputMode = new Forms.ToolStripMenuItem("剑灵输入栏…");
         private readonly Forms.ToolStripMenuItem sizes = new Forms.ToolStripMenuItem("调整大小");
         private Drawing.Icon trayIcon;
         private HwndSource source;
         private IntPtr hwnd;
         private uint taskbarCreated;
         private bool held, dragging, ready;
-        private InputBar input;
         private int clicks;
         private double headPosition;
         private Scene.Target pressed;
@@ -96,8 +94,6 @@ namespace ChenPet
             menu.Items.Add(new Forms.ToolStripSeparator());
             menu.Items.Add(follow);
             follow.Click += delegate { SetFollow(!follow.Checked); };
-            menu.Items.Add(inputMode);
-            inputMode.Click += delegate { OpenInput(); };
             menu.Items.Add(pass);
             pass.Click += delegate { SetPass(!pass.Checked); };
             menu.Items.Add(sizes);
@@ -133,18 +129,6 @@ namespace ChenPet
                 tray.Visible = false;
                 tray.Visible = true;
             }));
-        }
-
-        internal void OpenInput()
-        {
-            if (input == null)
-            {
-                input = new InputBar(delegate { scene.TouchAt(Scene.Target.Body,196,1); });
-                input.Closed += delegate { input=null; inputMode.Checked=false; };
-                inputMode.Checked=true;
-                input.Show();
-            }
-            input.Summon();
         }
 
         internal void ReturnHome()
@@ -289,7 +273,6 @@ namespace ChenPet
         private void OnClosed(object sender, EventArgs args)
         {
             ready = false;
-            if (input!=null) input.Close();
             pointer.Stop();
             if (follow.Checked) Native.Subscribe(hwnd, false);
             if (source != null && !source.IsDisposed) source.RemoveHook(Messages);

@@ -16,7 +16,7 @@ namespace ChenPet
 {
     internal static class VersionInfo
     {
-        public const string Number="0.8.0";
+        public const string Number="0.8.1";
         public const string Label="v"+Number;
     }
     internal static class App
@@ -30,17 +30,13 @@ namespace ChenPet
         [STAThread]
         public static void Main(string[] args)
         {
-            bool input=Array.Exists(args, delegate(string arg)
-            {
-                return string.Equals(arg,"/input",StringComparison.OrdinalIgnoreCase);
-            });
             bool first;
             // Use the lifetime of the handle, without acquiring the mutex.
             using (var instance=new Mutex(false,InstanceName,out first))
             {
                 if (!first)
                 {
-                    RecallExisting(input);
+                    RecallExisting();
                     return;
                 }
                 var application=new Application();
@@ -58,12 +54,10 @@ namespace ChenPet
                         window.Dispatcher.BeginInvoke(new Action(delegate
                         {
                             window.ReturnHome();
-                            if (command==new IntPtr(1)) window.OpenInput();
                         }));
                         return Accepted;
                     };
                     source.AddHook(recall);
-                    if (input) window.OpenInput();
                 };
                 application.Run(window);
                 GC.KeepAlive(recall);
@@ -78,7 +72,7 @@ namespace ChenPet
         [DllImport("user32.dll",CharSet=CharSet.Unicode)] private static extern IntPtr SendMessageTimeout(
             IntPtr hwnd,int msg,IntPtr command,IntPtr data,uint flags,uint milliseconds,out IntPtr reply);
 
-        private static void RecallExisting(bool input)
+        private static void RecallExisting()
         {
             // Named mutexes span the session. Only contact a pet window that
             // this desktop can reach and require a positive reply from it.
@@ -106,7 +100,7 @@ namespace ChenPet
                         return;
                     }
                     IntPtr reply;
-                    if (RecallMessage==0 || SendMessageTimeout(pet,RecallMessage,new IntPtr(input?1:0),
+                    if (RecallMessage==0 || SendMessageTimeout(pet,RecallMessage,IntPtr.Zero,
                         IntPtr.Zero,0x23,1500,out reply)==IntPtr.Zero) break;
                     if (reply==Accepted) return;
                 }

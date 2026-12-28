@@ -7,7 +7,6 @@ namespace ChenPet
     {
         const string L = Ink.Line;
         readonly DrawingGroup coat = Ink.Layer(Coat);
-        readonly DrawingGroup lower = Ink.Layer(LowerBody);
         readonly DrawingGroup plaitRoot = Ink.Layer(PlaitRoot), plait = Ink.Layer(Plait);
         readonly DrawingGroup brush = Ink.Layer(HairBrush), tassel = Ink.Layer(Tassel);
 
@@ -125,72 +124,6 @@ namespace ChenPet
             d.Pop();
         }
 
-        // The keyboard normally covers this layer. The input-bar scene calls
-        // FullBody so the waist belt, trousers and boots remain visible.
-        static void LowerBody(DrawingContext d)
-        {
-            // Long split coat tails echo the original red/grey silhouette and
-            // establish a clean back layer behind the trouser legs.
-            Ink.P(d,"M113 270 L257 270 Q261 307 289 373 Q251 391 207 382 L186 355 L166 384 Q125 390 79 394 Q104 327 113 270Z",
-                "462338/382132/552A3D",L,3.6);
-            Ink.P(d,"M83 390 Q103 337 116 287 L145 322 L139 376 L106 385Z M230 304 L253 288 Q268 342 289 375 L249 382Z",
-                "7F4A55/5D3B46/8D635B");
-            Ink.P(d,"M82 392 Q106 342 117 284 L131 321 L105 376 L128 380Z M249 290 Q269 341 290 378 L269 379 L250 357 L258 379 L242 381Z",
-                "A03645/7A2B3C/61233A","4A2635",2);
-            Ink.P(d,"M86 388 L106 345 M271 350 L287 375 L271 376 M87 390 L105 384",null,"F4B274",2);
-            Ink.P(d,"M107 382 L126 344 L119 372 L141 378Z M242 359 L249 344 L265 377Z","30232F");
-
-            // Grey-green trousers have a centre seam, broad knee folds and a
-            // viewer-left thigh harness from the source character design.
-            Ink.P(d,"M136 296 Q118 329 121 369 L117 381 L122 391 L119 401 Q139 416 171 405 L176 397 L174 382 L185 347 L194 386 L192 399 L200 406 Q225 413 245 402 L248 392 L245 381 L251 370 Q250 329 236 297Z",
-                "5D5C60/484853/343540/403B49",L,3.7);
-            Ink.P(d,"M136 303 L185 317 L235 304 L243 338 L231 365 L232 342 L210 354 L219 344 L196 352 L185 346 L175 355 L154 350 L163 345 L127 360Z",
-                "30303E/45404D");
-            Ink.P(d,"M126 347 L132 326 L131 368 L143 375 L124 370Z M122 380 L146 385 L133 389 L164 397 L148 394 L167 404 L146 404 L125 400 L133 394 L121 389Z M165 359 L180 342 L178 359 L169 386 L148 381 L169 378Z",
-                "393542/292635");
-            Ink.P(d,"M194 359 L204 367 L197 360 L209 392 L196 384 L213 401 L240 397 L236 404 L204 406 L196 398Z M239 346 L250 375 L244 384 L229 389 L240 389 L223 397 L225 377 L234 378Z",
-                "41404E/302D3C");
-            Ink.P(d,"M129 372 L158 371 L165 376 L139 374 L150 378 L132 377Z M129 390 L143 393 L149 398 L136 396Z M196 351 L218 345 L207 355 L216 353 L204 361Z M208 371 L222 358 L222 365 L230 351 L229 369 L214 379 L216 371Z M206 386 L219 383 L215 390 L230 383 L221 393Z",
-                "8A7E86/6B6472");
-            Ink.P(d,"M165 342 L181 333 L176 345 L168 349Z M222 378 L236 374 L227 379Z M128 389 L138 391 L132 393Z","B39DA1");
-            Ink.P(d,"M188 327 L183 337 L185 349 M126 402 Q140 408 154 405 M201 402 L212 403",null,"807580",1.35);
-
-            // Belt, centre buckle, keeper loops and a single thigh strap.
-            Ink.P(d,"M126 286 Q184 294 244 286 L244 301 Q184 309 126 300Z","2E2A34/1C1B24",L,2.3);
-            Ink.P(d,"M135 289 Q184 297 237 289",null,"B29A7D",1.55);
-            Ink.P(d,"M177 291 L195 291 L195 306 L177 306Z","B88966/63464A",L,1.7);
-            Ink.P(d,"M181 294 L191 294 L191 303 L181 303Z","F0CB8E");
-            Ink.P(d,"M155 299 L164 301 L160 315 L151 312Z M211 300 L220 298 L224 312 L216 315Z","66515A/3F3443",L,1.2);
-            Ink.P(d,"M119 352 Q144 348 177 352 L177 367 Q143 372 119 367Z","514451/282230",L,2.4);
-            Ink.P(d,"M124 355 Q150 351 173 355",null,"A49490",1.35);
-            Ink.E(d,143,359,11,11,"F4D29B/B67956",L,2);
-            Ink.E(d,143,359,7.6,7.6,"332737","74504D",1.3);
-            Ink.P(d,"M138 353 L145 352 L147 366 L139 367Z M155 353 L160 352 L161 365 L155 365Z","8D7884/4A3947",L,1.4);
-            Ink.P(d,"M137 352 Q144 347 151 355",null,"FFF4C7",1.35);
-            Ink.E(d,167,357,1.8,1.8,"DCA16A"); Ink.E(d,167,362,1,1,"DC9965");
-
-            // Tall split boots finish on the same baseline. The toe caps and
-            // straps echo the dark metal footwear in the reference art.
-            Ink.At(d,148,449); Boot(d); d.Pop();
-            Ink.At(d,222,449,0,-1,1); Boot(d); d.Pop();
-        }
-
-        static void Boot(DrawingContext d)
-        {
-            Ink.P(d,"M-20 -47 L19 -46 Q14 -33 17 -24 L22 -15 L22 -4 C18 0 -28 3 -34 -4 Q-38 -14 -28 -20 L-19 -26 L-21 -31Z","58434B/342838/201928",L,3.8);
-            Ink.P(d,"M-32 -11 Q-22 -2 19 -11 L20 -4 C12 -1 -26 1 -32 -5Z","463141/261A28","201628",1.75);
-            Ink.P(d,"M-31 -14 C-27 -21 -17 -17 -14 -29 L9 -27 Q16 -21 17 -13 C4 -8 -24 -6 -31 -14Z","4B414E/2C283A/483341");
-            Ink.P(d,"M-31 -13 Q-23 -17 -12 -16 L-20 -14 L-10 -14 L-6 -11 L-27 -11Z M15 -18 L10 -23 L14 -16 L11 -12 L17 -14Z","92808A/625164");
-            Ink.P(d,"M-30 -8 Q-11 -4 18 -10",null,"E4A56C",1.65);
-            Ink.P(d,"M-17 -44 L13 -44 L15 -30 L-15 -28Z","544856/282231");
-            Ink.P(d,"M-14 -42 L-1 -32 L12 -42 L8 -45 L-1 -39 L-9 -45Z","FFE7AA/C67E5B",L,1.8);
-            Ink.P(d,"M-1 -32 L-9 -41 L-2 -37 L9 -44Z","FFF0BA");
-            Ink.P(d,"M-17 -26 L17 -31 L18 -25 L-20 -20Z","554350/282132",L,1.7);
-            Ink.P(d,"M-17 -26 L-11 -28 L-10 -20 L-16 -18Z","FCE3A3/BA8358",L,1.45);
-            Ink.P(d,"M-16 -25 L-13 -26 L-12 -22 L-15 -21Z","57303E");
-            Ink.E(d,-19,-14,3,.85,"EFCEC1");
-        }
-
         static void Tassel(DrawingContext d)
         {
             Ink.P(d,"M-2 4 Q-3 13 -6 20 L-1 18 L1 24 L4 17 L7 20 L2 4Z","813044/C94847/8C293B",L,1.65);
@@ -231,34 +164,5 @@ namespace ChenPet
             d.Pop();
             d.Pop();
         }
-
-        public void FullBody(DrawingContext d, double t, double dy, double activity)
-        {
-            d.DrawDrawing(lower);
-            Body(d,t,dy,activity);
-            Ink.At(d,0,dy*.5);
-            d.DrawDrawing(waist);
-            d.Pop();
-        }
-        static readonly DrawingGroup waist=Ink.Layer(delegate(DrawingContext d) {
-            // Split waistcoat with the dark green facing and slung hip belt.
-            Ink.P(d,"M104 284 L142 278 L158 285 L204 292 L229 280 L266 289 L278 344 L244 331 L233 351 L194 324 L158 343 L125 353 L102 332Z","85343B/69263B/481E32",L,3.5);
-            Ink.P(d,"M111 300 L121 311 L128 288 L148 280 L156 335 L133 345 L114 334 L105 346Z M222 280 L252 291 L270 341 L226 330Z","88877A/6C675E/433D42",L,2.6);
-            Ink.P(d,"M153 283 L193 291 L217 278 L233 336 L192 320 L159 349 L147 342Z","E2CEB8/FFF8DE/EAD1C0",L,2.1);
-            Ink.P(d,"M151 279 L159 268 L188 284 L205 270 L219 276 L212 298 L167 308 L152 298Z","FEF4DA/F5E3CC");
-            Ink.P(d,"M152 270 L193 287 L215 263 M192 287 L196 315",null,"987972",1.7);
-            Ink.E(d,194,292,4,4,"44343C",L,1.2);
-            Ink.P(d,"M121 315 L244 289 L247 304 L122 331Z","5A5158/392F39/221A27",L,3);
-            Ink.P(d,"M126 317 L216 298 M141 325 L194 313",null,"A99181",1.45);
-            Ink.E(d,150,316,8,9,"EBC995/B17F5C",L,2);
-            Ink.E(d,152,316,5.5,5.5,"332633");
-            Ink.P(d,"M172 305 L193 300 L197 316 L176 320Z","FFEBB4/B07C5E",L,2.2);
-            Ink.P(d,"M177 308 L190 304 L192 313 L178 316Z","3C2C37",L,1.2);
-            Ink.P(d,"M207 305 L229 286 L241 294 L227 313 L220 303 L209 316 L211 304 L201 299Z","FFF1BF/BB875D/835356",L,2.4);
-            Ink.P(d,"M219 296 L226 294 L231 301 L226 308 L219 304Z","E95A4B/84223D",L,1.6);
-            Ink.P(d,"M228 308 Q230 341 244 361 L231 366 Q219 342 223 308Z","FFF5DB/D1BCAF/FFF2CD",L,2.1);
-            Ink.P(d,"M225 319 L227 343 L236 361",null,"A17E71",1.6);
-            Ink.P(d,"M220 307 L230 305 L233 316 L220 319Z","57333F/E7AC62/382931",L,2);
-        });
     }
 }

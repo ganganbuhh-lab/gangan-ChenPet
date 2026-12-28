@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Controls;
 using ChenPet;
 
 // The scene stays detached. No application window, event loop or live input.
@@ -175,31 +174,10 @@ static class Checks
         throw new Exception("No idle memory between 19 and 32 seconds");
     }
 
-    static void Editor()
-    {
-        var bar = new InputBar(delegate { });
-        var root = (Canvas)((Viewbox)bar.Content).Child;
-        var editor = (TextBox)root.Children[4];
-        var options = (StackPanel)root.Children[7];
-        var word = (Button)options.Children[1];
-        word.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        string text = (string)word.Content;
-        Expect(text.Length > 0 && editor.Text == text, "Insert suggestion");
-        var pet = new Scene(709);
-        pet.Key(65,true);
-        pet.Key(65,false);
-        Expect(editor.Text == text, "Desktop key reached editor");
-        var clear = (Button)root.Children[root.Children.Count-1];
-        clear.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        Expect(editor.Text.Length == 0, "Clear editor");
-        bar.Close();
-        Console.WriteLine("PASS editor insert, key isolation and clear");
-    }
-
     [STAThread] static int Main()
     {
         int failures=0;
-        foreach (Action test in new Action[]{Head,Stroke,Sword,Memory,Editor,MotionChecks.Run})
+        foreach (Action test in new Action[]{Head,Stroke,Sword,Memory,MotionChecks.Run})
         {
             try { test(); }
             catch(Exception e) { Console.Error.WriteLine("FAIL "+test.Method.Name+" "+e.Message); failures++; }
